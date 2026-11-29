@@ -3,7 +3,6 @@ namespace xqkeji\app\crm\form\element;
 use xqkeji\form\element\Select;
 class CustomerType extends Select
 {
-
 	protected $name='type_id';
 	protected $text='类别';
 	protected $attrs=[

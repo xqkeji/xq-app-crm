@@ -15,8 +15,7 @@ class SearchCustomer extends SelectPicker
 	public function beforeRender()
 	{
 		$model=\xqkeji\mvc\builder\Model::getModel('customer');
-		$customer=$model->where('status',1)->order('ordernum')->select();
-		$items=$customer->all();
+		$items=$model->where('status',1)->order('ordernum')->findAll();
 		$rows=[];
 		if(!empty($items))
 		{
@@ -28,6 +27,5 @@ class SearchCustomer extends SelectPicker
 			}
 		}
 		$this->setItems($rows);
-	}
-					
+	}				
 }

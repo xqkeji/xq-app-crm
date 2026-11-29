@@ -3,7 +3,6 @@ namespace xqkeji\app\crm\form\element;
 use xqkeji\form\element\Select;
 class CustomerSource extends Select
 {
-
 	protected $name='source_id';
 	protected $text='客户来源';
 	protected $attrs=[

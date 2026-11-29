@@ -3,7 +3,6 @@ namespace xqkeji\app\crm\form\element;
 use xqkeji\form\element\Radio;
 class Paytype extends Radio
 {
-
 	protected $name='paytype';
 	protected $text='支付方式';
 	protected $items=[

@@ -8,5 +8,4 @@ class Age extends ListItem
 	protected $attrs = [
 		'style'=>'min-width:60px;'
 	];
-	
 }

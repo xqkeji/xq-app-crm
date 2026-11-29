@@ -8,5 +8,4 @@ class Email extends ListItem
 	protected $attrs = [
 		'style'=>'min-width:150px;',
 	];
-	
 }
