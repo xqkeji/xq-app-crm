@@ -1,6 +1,6 @@
 # xq-app-crm
 
-新齐客户关系管理模块（`xqkeji/xq-app-crm`），基于新齐低代码开发框架与 [xq-app-admin](https://github.com/xqkeji/xq-app-admin) 后台管理系统。以「客户」为中心，提供客户类别、客户来源、客户信息、信用等级、客户信用、客户订单、客户跟踪七大管理功能。
+新齐客户关系管理模块（`xqkeji/xq-app-crm`），基于[新齐低代码开发框架（php-xqkeji）](https://github.com/xqkeji/php-xqkeji)与 [xq-app-admin](https://github.com/xqkeji/xq-app-admin) 后台管理系统。以「客户」为中心，提供客户类别、客户来源、客户信息、信用等级、客户信用、客户订单、客户跟踪七大管理功能。
 
 本包为 Composer `library`，**不能独立运行**，需安装到 [fast-admin](https://github.com/xqkeji/fast-admin) 等宿主项目中；安装后会自动在后台左侧生成「客户关系管理」菜单分组。
 
@@ -17,6 +17,23 @@
 | 客户跟踪管理 | `track/admin` | 跟进记录：交流日期、交流内容、成效 |
 
 各模块均提供标准的列表、新增、编辑、删除、状态切换（`change`）、批量删除（`b_delete`）操作，并通过 `config/acl.php` 做细粒度权限控制；客户、类别、来源、等级提供 `getoption` 接口供下拉框实时取数。
+
+## 关于新齐低代码开发框架
+
+本包底层依赖 [php-xqkeji](https://github.com/xqkeji/php-xqkeji) —— 新齐低代码开发框架的 PHP C 扩展。该仓库以二进制形式分发 Windows（`php_xqkeji.dll`）与 Linux（`xqkeji.so`）两种扩展文件，安装后由 PHP 加载，为上层应用提供一整套低代码基础设施。从本包及 admin / base 模块的实际使用来看，框架主要包含：
+
+| 命名空间 | 用途 |
+| --- | --- |
+| `xqkeji\App` / `xqkeji\Event` | 应用入口与事件机制 |
+| `xqkeji\mvc`（`\builder\Model`、`\model\Config`、`\action\*`） | MVC 架构、动态模型与通用动作（列表 / 增删改 / 批量删除等） |
+| `xqkeji\form` + `xqkeji\form\element\*` | 低代码表单 / 表格引擎及丰富的表单元素（文本、下拉、单选、日期、文件上传等） |
+| `xqkeji\helper\Menu` | 后台菜单构建 |
+| `xqkeji\image`（`\Enum`、`\adapter\Gd`） | 图像处理 |
+| `xqkeji\captcha\click\*` | 滑动 / 点选验证码校验 |
+
+本包正是在这些能力之上，以「配置式定义」实现业务：表单（`src/form/`）、表格（`src/table/`）、菜单与权限（`src/config/`）大多只做声明，运行期由框架渲染与调度。
+
+> 框架本体为闭源软件，扩展二进制与授权条款见 [php-xqkeji 仓库](https://github.com/xqkeji/php-xqkeji)，不在本包 AGPL-3.0 授权范围内。
 
 ## 运行环境
 
